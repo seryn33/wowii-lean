@@ -1,0 +1,13 @@
+name = "wowii_lean"
+defaultTargets = ["WowiiLean"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "e7cc25ef7907e85531f9d50f775cf9f341359c46"
+
+[[lean_lib]]
+name = "WowiiLean"
+
+[[lean_lib]]
+name = "Audit"

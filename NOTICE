@@ -1,0 +1,12 @@
+Copyright 2026 Samuel De Queiroz (Prompt ID)
+
+This repository depends on google-deepmind/formal-conjectures
+(commit e7cc25ef7907e85531f9d50f775cf9f341359c46), licensed under the Apache License 2.0,
+which provides the statements and definitions of WOWII conjectures 177, 182, 183 and 392e.
+That dependency is not modified.
+
+The proofs and counterexample search were produced with substantial assistance from AI models
+under the supervision of the author. Part of the matching bound in WowiiLean/WOWII392e.lean
+adapts the lemma matching_card_bound from formal-conjectures
+(FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean,
+Copyright 2025 The Formal Conjectures Authors, Apache License 2.0).
