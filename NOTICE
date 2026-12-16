@@ -5,8 +5,11 @@ This repository depends on google-deepmind/formal-conjectures
 which provides the statements and definitions of WOWII conjectures 177, 182, 183 and 392e.
 That dependency is not modified.
 
-The proofs and counterexample search were produced with substantial assistance from AI models
-under the supervision of the author. Part of the matching bound in WowiiLean/WOWII392e.lean
-adapts the lemma matching_card_bound from formal-conjectures
+WowiiLean/WOWII392e.lean and WowiiLean/WOWII392eFamily.lean contain a lemma adapted from
+matching_card_bound in formal-conjectures
 (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean,
 Copyright 2025 The Formal Conjectures Authors, Apache License 2.0).
+These files were modified by S. De Queiroz in 2026.
+
+The proofs and counterexample search were produced with substantial assistance from AI models
+under the supervision of the author.

@@ -1,6 +1,9 @@
 import FormalConjectures.WrittenOnTheWallII.GraphConjecture392e
 
 /-!
+Portions adapted from formal-conjectures, FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean
+(Copyright 2025 The Formal Conjectures Authors, Apache License 2.0); modified by S. De Queiroz, 2026.
+
 A counterexample to Written on the Wall II, Conjecture 392e.
 
 Two disjoint nine-vertex blocks meet a common hub through one bridge each.

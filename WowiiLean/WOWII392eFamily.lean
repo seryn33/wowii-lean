@@ -1,6 +1,9 @@
 import FormalConjectures.WrittenOnTheWallII.GraphConjecture392e
 
 /-!
+Portions adapted from formal-conjectures, FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean
+(Copyright 2025 The Formal Conjectures Authors, Apache License 2.0); modified by S. De Queiroz, 2026.
+
 For any r ≥ 2, the graph has r disjoint copies of a block on nine vertices,
 each attached to the same hub, and one leaf on that hub. The excess of the
 left side of WOWII 392e over its right side is at least r − 1.
