@@ -41,6 +41,20 @@ Notation, following the definitions of formal-conjectures and of the WOWII regis
 Each file imports the corresponding statement from formal-conjectures, so the definitions are
 those of the pinned commit. The repository depends on formal-conjectures at that commit.
 
+
+The Lean statement of the family theorem is:
+
+```lean
+theorem family (r : ℕ) (hr : 2 ≤ r) :
+    (G r).Connected ∧ Fintype.card (V r) = 9 * r + 2 ∧
+    let H := G r
+    let Ad := Finset.univ.filter fun v => H.degree v = H.minDegree
+    let A2 := Finset.univ.filter fun v => H.degree v = 2
+    let N : Finset (V r) → Finset (V r) := fun S => Finset.univ.filter fun v => ∃ u ∈ S, H.Adj u v
+    H.matchingNumber + (H.induce (↑(N A2) : Set (V r))).matchingNumber + Ad.card +
+      ((r : ℝ) - 1) ≤ H.kDominationNumber 2
+```
+
 ### The counterexample to 392e
 
 Vertices `0` to `19`, 27 edges:
@@ -57,7 +71,7 @@ The only vertex of minimum degree is `19`. The Lean proof establishes $\gamma_2 
 $\mu(G) \le 9$ and $\mu(G[N(A_2)]) = 0$, so the right-hand side is at most $10 < 11$.
 
 For information (not formalised): $\gamma_2 = 11$, since $\{1, 2, 5, 6, 8, 10, 11, 14, 15, 17, 19\}$
-is 2-dominating, and $\mu(G) = 9$, since $\{18\text{-}19, 0\text{-}1, 2\text{-}3, 4\text{-}6, 7\text{-}8, 9\text{-}10, 11\text{-}12, 13\text{-}15, 16\text{-}17\}$ is a matching.
+is 2-dominating, which combined with the Lean bound gives the equality, and $\mu(G) = 9$, since $\{18\text{-}19, 0\text{-}1, 2\text{-}3, 4\text{-}6, 7\text{-}8, 9\text{-}10, 11\text{-}12, 13\text{-}15, 16\text{-}17\}$ is a matching, which combined with the Lean bound gives the equality.
 
 The formalisation in formal-conjectures uses $N(A_2)$ as defined in register definition 46.
 Since $N(A_2)$ is disjoint from $A_2$ in this graph, the counterexample also works for
@@ -109,8 +123,8 @@ theorem audit392e : ¬ (type_of% @WrittenOnTheWallII.GraphConjecture392e.conject
 ```
 
 The kernel checks that the types agree (definitionally). `audit392e` refutes the statement at
-universe 0, which is enough to refute the universe-polymorphic statement; `disproof` itself is
-universe-polymorphic, through `ULift`.
+universe 0, which is enough to refute the universe-polymorphic statement, and `audit392e_all` repeats the check for every universe; `disproof` itself is stated
+for every universe.
 
 To replay the compiled proofs through the Lean kernel, use `leanchecker`, which is built into the
 Lean toolchain from v4.28.0 and replaces the former
@@ -135,7 +149,7 @@ Checked on 16 and 17 December 2026 (Paris time):
 - **WOWII register** (online register at
   <https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html>; HTTP header
   `Last-Modified: Mon, 14 Dec 2026 17:45:49 GMT` on `files/comments.json`, fetched 17 December 2026
-  at 00:01 Paris time; copies of the JSON files are in `prior/`): all four statements are listed as
+  at 00:01 Paris time; the sha256 of the files fetched at that time are listed below): all four statements are listed as
   `open`, with substatus `pendingreview`.
   - 177: "Nov 20, 2026.  Riku Sakaguchi sent an AI assisted proof that I have not reviewed, so I list this as pending review."
     The register also notes that Waller proved $L_s(G) + b(G) \ge 2\alpha(G) + 1$.
@@ -147,10 +161,10 @@ Checked on 16 and 17 December 2026 (Paris time):
   [doi:10.5281/zenodo.24696228](https://doi.org/10.5281/zenodo.24696228).
 - **Unreviewed web page:** "Extremal Combinatorics Lab"
   (<https://extremal-combinatorics-lab-650ebf.gitlab.io/>, dated 1 December 2026) claims informal
-  proofs of 177, 182 and 183, and discusses 392e under two readings of $N(A_2)$. Under the
-  formal-conjectures statement, `checks/check_gemini_392e_witnesses.py` (standard library only)
-  finds that none of its four listed 392e witnesses is a counterexample; its output is in
-  `checks/check_gemini_392e_witnesses.out`.
+  proofs of 177, 182 and 183, and discusses 392e under two readings of $N(A_2)$. Checked against the
+  formal-conjectures statement, `checks/check_ecl_392e_witnesses.py` (standard library only)
+  finds that none of the four 392e witnesses listed in its section 392e-Def66 is a counterexample; its output is in
+  `checks/check_ecl_392e_witnesses.out`.
 - **formal-conjectures:** the four statements are tagged `research open` at commit `e7cc25ef`
   (16 December 2026, 15:03 Paris time) and are unchanged at `a7990fd9`, the head of `main` on
   17 December 2026 at 00:50 Paris time. No open or closed pull request found by searching the
@@ -163,6 +177,16 @@ formalised in formal-conjectures, and an explicit counterexample to the formal s
 Whether these are the first formal proofs or the first machine-checked counterexample has not been
 established. The counterexample submitted to the register for 392e on 28 November 2026 is not
 public, and may or may not coincide with the one given here.
+
+Archive fingerprints (sha256) of the register files fetched on 17 December 2026 at 00:01 Paris time
+from <https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/>. The files are
+not redistributed here.
+
+```
+87e7f8707112a1383a33818fd7ce8da9b021908d5395966c4b9cf5b5fe4b33e2  wowii_comments.json
+169361bf51a04d38be50644852ef079b754f2b638c1394b0bd9c81103831c3f1  wowii_conjectures.json
+3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418  wowii_definitions.json
+```
 
 ## Licence
 

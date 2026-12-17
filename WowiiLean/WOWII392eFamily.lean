@@ -9,7 +9,7 @@ each attached to the same hub, and one leaf on that hub. The excess of the
 left side of WOWII 392e over its right side is at least r − 1.
 
 The local arguments about 2-domination and matchings follow the companion
-WOWII_392e_disproof.lean. The endpoint count adapts matching_card_bound in
+WowiiLean/WOWII392e.lean. The endpoint count adapts matching_card_bound in
 FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean
 (Copyright 2025 The Formal Conjectures Authors, Apache License 2.0).
 -/

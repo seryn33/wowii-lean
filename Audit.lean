@@ -6,7 +6,7 @@ import WowiiLean.WOWII392eFamily
 /-!
 # Type checks and axiom audit
 
-Each `audit` theorem states that the proved theorem has exactly the type of the statement in
+Each `audit` theorem states that the proved theorem has definitionally the type of the statement in
 formal-conjectures at commit e7cc25ef (or its negation, for 392e).
 -/
 
@@ -24,3 +24,9 @@ theorem audit392e : ¬ (type_of% @WrittenOnTheWallII.GraphConjecture392e.conject
 #print axioms audit182
 #print axioms audit183
 #print axioms audit392e
+
+-- The same check for every universe.
+theorem audit392e_all.{u} :
+    ¬ (type_of% @WrittenOnTheWallII.GraphConjecture392e.conjecture392e.{u}) := disproof.{u}
+
+#print axioms audit392e_all
