@@ -21,3 +21,9 @@ matching_card_bound in formal-conjectures
 (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Matching.lean,
 Copyright 2025 The Formal Conjectures Authors, Apache License 2.0); the file carries a notice of
 the change. Several Wave 2 files reuse auxiliary lemmas from the Wave 1 files of this repository.
+
+FC-3 (directory fc3/) imports the definitions IsHoneycomb and orbit and the statement
+honeycomb_array_conjecture (FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean, Copyright 2026
+The Formal Conjectures Authors, Apache License 2.0) unmodified from the same dependency. The proofs
+in fc3/ were produced with substantial assistance from AI models under the supervision of the
+author.

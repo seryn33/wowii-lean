@@ -16,3 +16,8 @@ name = "Audit"
 name = "Wave2"
 srcDir = "wave2"
 roots = ["Arxiv_2603_16004_reverse_proof", "Arxiv_2603_16004_second_proof", "AuditWave2Arxiv", "AuditWave2WOWII", "WOWII_137_proof", "WOWII_157_proof", "WOWII_169_proof", "WOWII_180_expansion", "WOWII_180_reduction", "WOWII_180_replace", "WOWII_180_square", "WOWII_180_terminal", "WOWII_180_weak", "WOWII_190_reduction", "WOWII_298_reduction", "WOWII_384b_partial_cut", "WOWII_384b_reduction", "WOWII_389a_reduction", "WOWII_392f_disproof", "WOWII_395a_disproof", "WOWII_399c_disproof"]
+
+[[lean_lib]]
+name = "FC3"
+srcDir = "fc3"
+roots = ["Honeycomb_reduction", "AuditFC3Honey"]

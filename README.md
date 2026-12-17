@@ -1,6 +1,8 @@
 # wowii-lean
 
 Lean 4 proofs of WOWII conjectures 177, 182 and 183, and a Lean 4 disproof of WOWII conjecture 392e.
+Later batches add further WOWII results (Wave 2) and, in FC-3, a radius bound and a finite
+reduction for the honeycomb array conjecture of arXiv:0911.2384 (see the sections below).
 *Written on the Wall II* (WOWII) is the list of conjectures produced by Graffiti.pc, maintained by
 E. DeLaViña. The statements are those of
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
@@ -272,6 +274,95 @@ The C++ check of the counterexamples:
 ```bash
 c++ -O2 -std=c++17 -o check_fc2 wave2/checks/check_fc2_counterexamples.cpp && ./check_fc2
 ```
+
+## FC-3: honeycomb arrays, the radius bound $r \le 41$ and a finite reduction
+
+This section adds a third batch, produced with substantial assistance from AI models under the
+author's supervision and checked independently on 17 December 2026. It concerns
+`Arxiv.«0911.2384».honeycomb_array_conjecture` in formal-conjectures (same pinned commit
+`e7cc25ef`, file `FormalConjectures/Arxiv/0911.2384/HoneycombArrays.lean`, tagged
+`research open`), which formalises Conjecture 1 of S. R. Blackburn, A. Panoui, M. B. Paterson and
+D. R. Stinson, [Honeycomb arrays](https://arxiv.org/abs/0911.2384) (arXiv:0911.2384, 2009;
+Electron. J. Combin. 17 (2010) R172, [doi:10.37236/444](https://doi.org/10.37236/444)):
+*there are exactly twelve honeycomb arrays up to symmetry.* **The conjecture remains open; nothing
+here settles it.**
+
+In formal-conjectures a honeycomb array of radius $r$ is a set $A$ of $2r+1$ integer triples with
+$x+y+z=0$, each coordinate taking every value in $[-r, r]$, and all differences of ordered pairs of
+distinct points distinct (`IsHoneycomb r A`); `orbit A` is the set of images of $A$ under the twelve
+symmetries (coordinate permutations, with or without a global sign change).
+
+### What is proved in Lean
+
+| Result | Lean theorem (file `fc3/Honeycomb_reduction.lean`, namespace `FC3Honey`) |
+|---|---|
+| every honeycomb array has radius $r \le 41$, i.e. at most 83 dots (intermediate steps: $r \le 145$, then $r \le 43$) | `tight_bound` (`coarse_bound`, `radius_bound`, `reject42` to `reject145`) |
+| there are finitely many orbits | `finite_family` |
+| the twelve known arrays are honeycomb arrays in twelve distinct orbits, so there are at least twelve orbits | `lower_bound` |
+| every array of radius $0$ to $3$ lies in the orbit of a known array (none of radius 2) | `early_classification` |
+| the conjecture is **equivalent** to a finite check: for $4 \le r \le 41$, every honeycomb array in the explicit row-by-row enumeration `parts r (rows r)` lies in one of the twelve known orbits | `reduction` |
+
+`fc3/AuditFC3Honey.lean` restates these results with the definitions of formal-conjectures only;
+in `audit_reduction` the left-hand side is `type_of% @honeycomb_array_conjecture` itself.
+
+Method: an additive-energy argument with the translates of a smaller hexagon gives $r \le 145$;
+the radii 42 to 145 are then excluded one by one by integer certificates (dual weights on rows,
+then a discrete bound for integer multiplicities) checked by the kernel with `decide +kernel`.
+The long hexadecimal literals in the file are these certificates; a numeric literal cannot be
+split across lines, so 109 lines exceed 100 characters.
+
+### What is not proved in Lean
+
+- **Radius 41.** An integer certificate excluding $r = 41$ was found and checked outside Lean
+  (exact integer arithmetic in Python). It is not formalised, so the Lean bound is $r \le 41$, not
+  $r \le 40$.
+- **Radii 4 to 41.** The finite check left by `reduction` is not done. An exhaustive C++
+  enumeration (outside Lean) found only the twelve known orbits for $r \le 13$; this agrees with the
+  2009 paper, which already states that the list of honeycomb arrays of radius 13 or less is
+  complete. That classification up to radius 13 is therefore **not new**, and the Lean
+  classification covers only $r \le 3$.
+
+### Prior work and novelty
+
+- The bound quoted in the 2009 paper is $r \le 643$, from S. R. Blackburn, T. Etzion,
+  K. M. Martin and M. B. Paterson, *Two-dimensional patterns with distinct differences:
+  constructions, bounds and maximal anticodes* ([arXiv:0811.3832](https://arxiv.org/abs/0811.3832),
+  Corollary 12: no honeycomb array with $m \ge 1289$ dots). K. Drakakis, *Open problems in Costas
+  arrays* ([arXiv:1102.5727](https://arxiv.org/abs/1102.5727), 2011, section 8.2, Problem 24)
+  quotes the same bound and asks to enumerate all honeycomb arrays.
+- A search on 17 December 2026 (arXiv, Crossref, OpenAlex and Semantic Scholar citations of the
+  2009 paper, GitHub, OEIS, MathOverflow, formal-conjectures issues and pull requests) found no
+  published bound better than $r \le 643$ and no Lean formalisation of these results.
+- The PhD thesis of A. Panoui, *Wide-Sense Fingerprinting Codes and Honeycomb Arrays* (Royal
+  Holloway, University of London, 2012) could not be read (the full text requires a login), so it
+  may contain stronger results. **We do not claim priority** for any of the results above.
+
+### Verification of FC-3
+
+- Lean `v4.34.1`, formal-conjectures `e7cc25ef`, built from a fresh clone.
+- `lake build FC3`: exit code 0, no warning; `Honeycomb_reduction` takes about 280 s
+  (about 290 s with `LEAN_NUM_THREADS=1`).
+- `lake env leanchecker -v Honeycomb_reduction` and `lake env leanchecker -v AuditFC3Honey`:
+  exit code 0.
+- `#print axioms` (in `AuditFC3Honey.lean`) of `coarse_bound`, `radius_bound`, `tight_bound`,
+  `finite_family`, `lower_bound`, `early_classification`, `reduction` and the five `audit_`
+  theorems: only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no `admit`,
+  no `native_decide`, no added axiom.
+- Options: some declarations raise `maxHeartbeats` (to 1200000, 1500000 or 3000000) and two
+  regions set `maxRecDepth 8192`.
+- Both files are Lean modules (`module`, `public import`).
+
+### Building FC-3
+
+FC-3 is the library `FC3` in `lakefile.toml` (`srcDir = "fc3"`). It is not a default target.
+
+```bash
+lake build FC3
+lake env leanchecker -v Honeycomb_reduction
+lake env leanchecker -v AuditFC3Honey
+```
+
+`lake build FC3` prints the axioms of every main theorem while building `AuditFC3Honey`.
 
 ## Licence
 
