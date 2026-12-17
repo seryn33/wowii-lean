@@ -188,6 +188,91 @@ not redistributed here.
 3939e996f49620ca3a59244f503f921a70fcfd297008afbf682c440b85ce2418  wowii_definitions.json
 ```
 
+## Wave 2 (FC-2): independent Lean 4 formalizations and partial reductions
+
+This section adds a second batch of Lean 4 files, produced with substantial assistance from AI
+models under the author's supervision and checked independently on 17 December 2026. They are
+published as complementary work. **None of the eight settled statements below is claimed as a new
+result**: each had already been settled publicly before this batch was produced, and the earlier
+work is credited in the table. The partial reductions do not settle the conjectures they concern.
+
+All files are in `wave2/` and import the statements of
+[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) at the
+same commit as Wave 1, `e7cc25ef7907e85531f9d50f775cf9f341359c46`. They are unchanged copies of
+the delivered files.
+
+### Verification of Wave 2
+
+- 19 Lean 4 files, recompiled from scratch against formal-conjectures `e7cc25ef` with Lean
+  `v4.34.1`.
+- `leanchecker -v` exits with code 0 on all 19 files.
+- `#print axioms`: 417 theorems and lemmas in total. 416 depend only on the standard axioms
+  `propext`, `Classical.choice` and `Quot.sound` (12 of them only on `propext` and
+  `Quot.sound`), and 1 depends on no axiom. No `sorry`, no `admit`, no `native_decide`.
+- Type check: for each of the 8 settled statements, an `audit` theorem in
+  `wave2/AuditWave2WOWII.lean` or `wave2/AuditWave2Arxiv.lean` states that the delivered theorem
+  has definitionally the type of the formal-conjectures statement, or of its negation for the
+  three disproofs. The three disproofs are checked at every universe level. All 8 audit theorems
+  compile and depend only on the standard axioms.
+- The three counterexamples (WOWII 392f, 395a, 399c) were recomputed independently in C++ by
+  exhaustive enumeration, from graphs rebuilt from the Lean adjacency lists:
+  `wave2/checks/check_fc2_counterexamples.cpp`. Output:
+
+```
+392f n=31 connected=1 mindeg=1 |Ad|=2 gamma2=17 mu=14 mu(N(A2))=0 |X|=2 rhs=16 -> VIOLATION
+395a n=33 connected=1 mindeg=1 mode degree=1 |M|=14 gamma2=24 mu(V-Ad)=9 mu(N(A2))=0 rhs=23 -> VIOLATION
+399c n=13 connected=1 WP=7 |M|=1 gamma2=7 rhs=6.6667 -> VIOLATION
+```
+
+### Eight settled statements: independent formalizations, not novel discoveries
+
+| Statement | Result formalized here | File | Theorem | Earlier public work |
+|---|---|---|---|---|
+| WOWII 137 | proof | `wave2/WOWII_137_proof.lean` | `FC137.proof137` | WOWII register: proof submitted 24 November 2026, pending review; [PR #10389](https://github.com/google-deepmind/formal-conjectures/pull/10389) and [PR #10675](https://github.com/google-deepmind/formal-conjectures/pull/10675) |
+| WOWII 157 | proof | `wave2/WOWII_157_proof.lean` | `FC157.proof157` | WOWII register: proof submitted 25 November 2026, pending review; [PR #10484](https://github.com/google-deepmind/formal-conjectures/pull/10484) |
+| WOWII 169 | proof | `wave2/WOWII_169_proof.lean` | `FC169.proof169` | WOWII register: proof submitted 25 November 2026, pending review; [PR #10489](https://github.com/google-deepmind/formal-conjectures/pull/10489) |
+| WOWII 392f | disproof: counterexample on 31 vertices, $\gamma_2 = 17 > 16$ | `wave2/WOWII_392f_disproof.lean` | `Family392f.disproof`, `Family392f.family` | [PR #10388](https://github.com/google-deepmind/formal-conjectures/pull/10388) (12 December 2026), same 31-vertex counterexample from the same $9m+4$ family |
+| WOWII 395a | disproof: counterexample on 33 vertices, $\gamma_2 = 24 > 23$ | `wave2/WOWII_395a_disproof.lean` | `Counter395a.disproof` | WOWII register: counterexample submitted 28 November 2026; [PR #10613](https://github.com/google-deepmind/formal-conjectures/pull/10613) (15 December 2026), same 33-vertex graph |
+| WOWII 399c | disproof: counterexample on 13 vertices, $\gamma_2 = 7 > 20/3$ | `wave2/WOWII_399c_disproof.lean` | `Counter399c.disproof` | [issue #10208](https://github.com/google-deepmind/formal-conjectures/issues/10208) (11 December 2026) and [PR #10437](https://github.com/google-deepmind/formal-conjectures/pull/10437) (13 December 2026), with an 11-vertex counterexample (PALOMAR-2026-12-13-000030) |
+| arXiv:2603.16004, `reverse_strategy_wins` | proof, explicit threshold $n_0 = 2k + 16^k + 1$ | `wave2/Arxiv_2603_16004_reverse_proof.lean` | `FC2Permutation.proof_reverse_strategy_wins` | Jon McBee, Zenodo, 28 November 2026, [doi:10.5281/zenodo.24662322](https://doi.org/10.5281/zenodo.24662322), Lean 4 proof with the sharper quartic threshold $k + (k^2 - 1)^2 + 1$, submitted as [lefttosolve2/open-math-agents PR #33812](https://github.com/lefttosolve2/open-math-agents/pull/33812) |
+| arXiv:2603.16004, `second_player_wins` | proof, explicit threshold $n_0 = 2k + 16^k + 1$ | `wave2/Arxiv_2603_16004_second_proof.lean` | `FC2PermutationSecond.proof_second_player_wins` | same as above |
+
+### Partial reductions: verified, but the conjectures remain open
+
+These files prove special cases, sufficient criteria or reductions. None of them proves or
+disproves the corresponding conjecture.
+
+| WOWII | What is proved | Files | Main theorems |
+|---|---|---|---|
+| 180 | the conjecture for connected graphs in which some vertex maximizing the largest even distance is at distance at most 3 from every vertex (`shallow`), plus sufficient certificate, expansion and replacement criteria | `wave2/WOWII_180_reduction.lean`, `wave2/WOWII_180_expansion.lean`, `wave2/WOWII_180_replace.lean`, `wave2/WOWII_180_square.lean`, `wave2/WOWII_180_terminal.lean`, `wave2/WOWII_180_weak.lean` | `FC2Growth.shallow`, `FC2Growth.sufficient`, `FC2Growth.certificate`, `FC2Hall.expansion180`, `FC2Replace.replace180`, `FC2Square.square180`, `FC2Terminal.terminal180`, `FC2Weak.weak180` |
+| 384b | a finite reduction: any counterexample contains, as an induced subgraph, a connected counterexample on 3 to 45 vertices; hence the statement for all connected graphs on more than 2 vertices follows from the statement for connected graphs on 3 to 45 vertices (`finiteClaim`) | `wave2/WOWII_384b_reduction.lean`, `wave2/WOWII_384b_partial_cut.lean` | `FC384b.order_reduction`, `FC384b.of_finite`, `Paint384b.partial_cut` |
+| 298 | the conjectured bound when the minimum degree is at least 3 (`minDegree298`), and when a set $P$ satisfying the stated domination and counting conditions exists (`partial298`) | `wave2/WOWII_298_reduction.lean` | `FC298.minDegree298`, `FC298.partial298` |
+| 389a | conditional bounds: the conjectured inequality holds under explicit numerical conditions on $n$, the degree multiplicity $M$ and the degree sequence | `wave2/WOWII_389a_reduction.lean` | `FC389a.rankCase`, `FC389a.ceilCase`, `FC389a.divisibleCase`, `FC389a.floorCase` |
+| 190 | bounds on the diameter and the order of graphs satisfying $(L_s + 1)/2 \le \sigma$, for instance diameter at most 11 and order at most 79 when $\sigma = 3$ | `wave2/WOWII_190_reduction.lean` | `FC190.diam_limit`, `FC190.order_limit`, `FC190.sigmaThree`, `FC190.sigmaFour` |
+
+### Building Wave 2
+
+Wave 2 is the library `Wave2` in `lakefile.toml`, whose roots are the 19 delivered files and the
+two audit files. It is not a default target, so `lake build` still builds Wave 1 only.
+
+```bash
+lake build Wave2
+lake env lean wave2/AuditWave2WOWII.lean
+lake env lean wave2/AuditWave2Arxiv.lean
+```
+
+To replay a compiled Wave 2 file through the kernel, for example:
+
+```bash
+lake env leanchecker WOWII_392f_disproof
+```
+
+The C++ check of the counterexamples:
+
+```bash
+c++ -O2 -std=c++17 -o check_fc2 wave2/checks/check_fc2_counterexamples.cpp && ./check_fc2
+```
+
 ## Licence
 
 Apache License 2.0, see `LICENSE` and `NOTICE`. The statements and definitions are imported
